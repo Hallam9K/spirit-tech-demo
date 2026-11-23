@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://0aau0iw1qxv0"]
+
+[ext_resource type="Texture2D" uid="uid://c34jrqxq2fd3b" path="res://assets/sprites/SpiritMan.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://c4g3ck557do46" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 0, 24, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 46, 24, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 92, 24, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 138, 24, 44)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jb3pp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2els")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jb3pp"]
+radius = 8.0
+height = 32.0
+
+[node name="Player" type="CharacterBody2D" unique_id=748469165]
+z_index = 5
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=109887035]
+position = Vector2(0, -22)
+sprite_frames = SubResource("SpriteFrames_jb3pp")
+autoplay = "default"
+frame = 2
+frame_progress = 0.22689442
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1532342002]
+position = Vector2(0, -26)
+shape = SubResource("CapsuleShape2D_jb3pp")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://xx512gojpa40"]
+
+[ext_resource type="Texture2D" uid="uid://cypvd0plr87l4" path="res://assets/sprites/Scientist1.png" id="1_j3qc6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jb3pp"]
+radius = 7.0
+height = 46.0
+
+[node name="scientist" type="Node2D" unique_id=978558337]
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1298005200]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" unique_id=1993303867]
+position = Vector2(0, -25)
+texture = ExtResource("1_j3qc6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1601774249]
+position = Vector2(0, -23)
+shape = SubResource("CapsuleShape2D_jb3pp")
