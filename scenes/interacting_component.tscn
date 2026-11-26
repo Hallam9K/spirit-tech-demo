@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cl28rm3sdkyjl"]
+
+[ext_resource type="FontFile" uid="uid://vfmwxckowx3k" path="res://assets/fonts/ANDYB.ttf" id="1_ofc3v"]
+[ext_resource type="Script" uid="uid://clvr48e58inbm" path="res://scripts/interacting_component.gd" id="1_syslh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jb3pp"]
+radius = 45.099888
+
+[sub_resource type="LabelSettings" id="LabelSettings_jb3pp"]
+font = ExtResource("1_ofc3v")
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="InteractingComponent" type="Node2D" unique_id=881141753]
+script = ExtResource("1_syslh")
+
+[node name="InteractRange" type="Area2D" parent="." unique_id=2079708098]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractRange" unique_id=480386770]
+shape = SubResource("CircleShape2D_jb3pp")
+
+[node name="InteractLabel" type="Label" parent="." unique_id=1017222798]
+z_index = 10
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.5
+offset_top = -67.0
+offset_right = 47.5
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "E to Interact"
+label_settings = SubResource("LabelSettings_jb3pp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="InteractRange" to="." method="_on_interact_range_area_entered"]
+[connection signal="area_exited" from="InteractRange" to="." method="_on_interact_range_area_exited"]

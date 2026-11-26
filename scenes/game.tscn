@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://0aau0iw1qxv0" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Texture2D" uid="uid://be3miyq6sv1s6" path="res://assets/sprites/LabPlatingTile.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://xx512gojpa40" path="res://scenes/scientist.tscn" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://cypvd0plr87l4" path="res://assets/sprites/Scientist1.png" id="4_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://3l60lp5rks8a" path="res://assets/sprites/Scientist2.png" id="5_iywne"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -626,7 +628,8 @@ texture = ExtResource("2_yqjtg")
 17:14/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_jb3pp"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 3
+physics_layer_0/collision_mask = 3
 sources/0 = SubResource("TileSetAtlasSource_lnu2h")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jb3pp"]
@@ -647,15 +650,7 @@ tile_set = SubResource("TileSet_jb3pp")
 
 [node name="Player" parent="." unique_id=748469165 instance=ExtResource("1_uwrxv")]
 position = Vector2(20, 28)
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1155617020]
-position = Vector2(-1, -18)
-zoom = Vector2(2, 2)
-limit_left = -1000
-limit_top = -180
-limit_right = 1000
-limit_bottom = 180
-position_smoothing_enabled = true
+active = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1832106468]
 
@@ -667,5 +662,10 @@ shape = SubResource("WorldBoundaryShape2D_jb3pp")
 position = Vector2(0, -324)
 shape = SubResource("WorldBoundaryShape2D_jb3pp")
 
-[node name="scientist" parent="." unique_id=978558337 instance=ExtResource("3_lnu2h")]
-position = Vector2(62, 80)
+[node name="Scientist1" parent="." unique_id=832405990 instance=ExtResource("3_lnu2h")]
+position = Vector2(77, 53)
+texture = ExtResource("4_lbhrr")
+
+[node name="Scientist2" parent="." unique_id=709990789 instance=ExtResource("3_lnu2h")]
+position = Vector2(-112, 54)
+texture = ExtResource("5_iywne")

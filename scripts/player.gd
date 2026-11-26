@@ -4,11 +4,37 @@ const ACC_RATE = 10.0
 const DEACC_RATE = 0.9
 const MAX_SPEED = 100.0
 
+@export var active = false
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var camera_2d: Camera2D = $Camera2D
+@onready var interacting_component: Node2D = $InteractingComponent
 
 var floatTimer = 0.0
 
+func _ready() -> void:
+	add_to_group("player")
+	
+	camera_2d.enabled = active
+
+func _input(event: InputEvent) -> void:
+	if (Input.is_action_just_pressed("interact")):
+		if interacting_component.currentInteractions and interacting_component.canInteract and active:
+			active = false
+			camera_2d.enabled = active
+			print("spirit is inactive!!")
+		else:
+			active = true
+			camera_2d.enabled = active
+			print("spirit is active!!")
+
 func _physics_process(delta: float) -> void:
+	
+	if not active:
+		velocity *= 0.8
+		visualEffects()
+		move_and_slide()
+		return
 	
 	# Get the input direction and handle the movement/deceleration.
 	var direction := Input.get_axis("move_left", "move_right")
@@ -35,6 +61,11 @@ func _physics_process(delta: float) -> void:
 	velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
 	velocity.y = clamp(velocity.y, -MAX_SPEED, MAX_SPEED)
 	
+	visualEffects()
+
+	move_and_slide()
+
+func visualEffects() -> void:
 	# Rotate by velocity
 	animated_sprite.rotation_degrees = velocity.x / 8.0
 	# Randomize opacity
@@ -45,6 +76,3 @@ func _physics_process(delta: float) -> void:
 	# Float up and down
 	floatTimer += 1.0
 	position.y += sin(floatTimer / 20.0) / 3
-	
-
-	move_and_slide()
