@@ -66,3 +66,4 @@ zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 
 [node name="InteractingComponent" parent="." unique_id=881141753 instance=ExtResource("3_qhqgy")]
+position = Vector2(0, -26)
