@@ -4,10 +4,11 @@
 [ext_resource type="Script" uid="uid://clvr48e58inbm" path="res://scripts/interacting_component.gd" id="1_syslh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jb3pp"]
-radius = 45.099888
+radius = 14.035668
 
 [sub_resource type="LabelSettings" id="LabelSettings_jb3pp"]
 font = ExtResource("1_ofc3v")
+font_color = Color(1, 0.78039217, 0, 1)
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
@@ -35,7 +36,7 @@ offset_bottom = -29.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
-text = "E to Interact"
+text = "!"
 label_settings = SubResource("LabelSettings_jb3pp")
 horizontal_alignment = 1
 vertical_alignment = 1

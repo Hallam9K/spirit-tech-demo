@@ -3,15 +3,19 @@
 [ext_resource type="Script" uid="uid://be8o20harjoxq" path="res://scripts/scientist.gd" id="1_bcf38"]
 [ext_resource type="Texture2D" uid="uid://cypvd0plr87l4" path="res://assets/sprites/Scientist1.png" id="1_j3qc6"]
 [ext_resource type="PackedScene" uid="uid://j41lhe5qpm01" path="res://scenes/interactable.tscn" id="3_8y8wj"]
+[ext_resource type="PackedScene" uid="uid://d0w8cafvsvnw0" path="res://scenes/possessable.tscn" id="4_ip72o"]
+[ext_resource type="AudioStream" uid="uid://c5m7irqfojf5g" path="res://assets/sounds/Possess.ogg" id="5_x70hv"]
+[ext_resource type="AudioStream" uid="uid://bfe1ra41f5gpw" path="res://assets/sounds/Unpossess.ogg" id="6_bt45g"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jb3pp"]
 radius = 8.0
-height = 48.0
+height = 44.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jb3pp"]
 radius = 36.013885
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=832405990]
+collision_layer = 0
 script = ExtResource("1_bcf38")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=19922569]
@@ -21,12 +25,18 @@ texture = ExtResource("1_j3qc6")
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_jb3pp")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=680864780]
-zoom = Vector2(2, 2)
-position_smoothing_enabled = true
-
 [node name="interactable" parent="." unique_id=565459083 instance=ExtResource("3_8y8wj")]
-interactName = "Possess"
+interactName = "!"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interactable" unique_id=826911074]
 shape = SubResource("CircleShape2D_jb3pp")
+
+[node name="possessable" parent="." unique_id=1673743783 instance=ExtResource("4_ip72o")]
+
+[node name="PossessSFX" type="AudioStreamPlayer2D" parent="." unique_id=553438325]
+stream = ExtResource("5_x70hv")
+volume_db = -5.0
+
+[node name="UnpossessSFX" type="AudioStreamPlayer2D" parent="." unique_id=1299134837]
+stream = ExtResource("6_bt45g")
+volume_db = -5.0

@@ -44,9 +44,18 @@ animations = [{
 radius = 8.0
 height = 32.0
 
+[sub_resource type="Gradient" id="Gradient_qhqgy"]
+offsets = PackedFloat32Array(0, 0.71875)
+colors = PackedColorArray(0.7372549, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dqkch"]
+gradient = SubResource("Gradient_qhqgy")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="Player" type="CharacterBody2D" unique_id=748469165]
 z_index = 5
-collision_layer = 3
+collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_g2els")
 
@@ -67,3 +76,9 @@ position_smoothing_enabled = true
 
 [node name="InteractingComponent" parent="." unique_id=881141753 instance=ExtResource("3_qhqgy")]
 position = Vector2(0, -26)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=32988462]
+position = Vector2(0, -26)
+energy = 0.4
+texture = SubResource("GradientTexture2D_dqkch")
+texture_scale = 4.0

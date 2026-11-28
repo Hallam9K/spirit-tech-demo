@@ -9,6 +9,8 @@ const MAX_SPEED = 100.0
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var interacting_component: Node2D = $InteractingComponent
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var point_light: PointLight2D = $PointLight2D
 
 var floatTimer = 0.0
 
@@ -18,23 +20,21 @@ func _ready() -> void:
 	camera_2d.enabled = active
 
 func _input(event: InputEvent) -> void:
-	if (Input.is_action_just_pressed("interact")):
-		if interacting_component.currentInteractions and interacting_component.canInteract and active:
-			active = false
-			camera_2d.enabled = active
-			print("spirit is inactive!!")
-		else:
-			active = true
-			camera_2d.enabled = active
-			print("spirit is active!!")
+	pass
 
 func _physics_process(delta: float) -> void:
 	
-	if not active:
+	if Game.currentPossessedID > 0:
+		camera_2d.enabled = false
+		collision_shape.disabled = true
 		velocity *= 0.8
 		visualEffects()
 		move_and_slide()
 		return
+	
+	if !camera_2d.enabled:
+		camera_2d.enabled = true
+		collision_shape.disabled = false
 	
 	# Get the input direction and handle the movement/deceleration.
 	var direction := Input.get_axis("move_left", "move_right")
@@ -68,10 +68,19 @@ func _physics_process(delta: float) -> void:
 func visualEffects() -> void:
 	# Rotate by velocity
 	animated_sprite.rotation_degrees = velocity.x / 8.0
-	# Randomize opacity
-	animated_sprite.self_modulate.a += randf_range(-10.0 / 255.0, 11.0 / 255.0)
-	animated_sprite.self_modulate.a = clamp(animated_sprite.self_modulate.a, 120.0 / 255.0, 180.0 / 255.0)
-
+	
+	if (Game.currentPossessedID == 0):
+		point_light.energy += 0.05
+		point_light.energy = clamp(point_light.energy, 0, 0.4)
+		# Randomize opacity
+		animated_sprite.self_modulate.a += randf_range(-10.0 / 255.0, 11.0 / 255.0)
+		animated_sprite.self_modulate.a = clamp(animated_sprite.self_modulate.a, 120.0 / 255.0, 180.0 / 255.0)
+	else:
+		# Fade away
+		point_light.energy -= 0.05
+		point_light.energy = clamp(point_light.energy, 0, 0.4)
+		animated_sprite.self_modulate.a -= 0.05
+		animated_sprite.self_modulate.a = clamp(animated_sprite.self_modulate.a, 0, 1)
 	
 	# Float up and down
 	floatTimer += 1.0
