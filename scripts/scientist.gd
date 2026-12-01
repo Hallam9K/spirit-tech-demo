@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var possessionID = 0
+@export var possessionID: int = 0
 @export var texture = Image
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
@@ -12,8 +12,6 @@ extends CharacterBody2D
 
 const SPEED = 100.0
 const JUMP_VELOCITY = -200.0
-
-var blockPossession: bool = false
 
 func _ready() -> void:
 	if texture:

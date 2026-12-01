@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dk7lwrmssnquh"]
+
+[ext_resource type="Script" uid="uid://cdfo65y3y8u6d" path="res://scripts/computer.gd" id="1_7ikar"]
+[ext_resource type="Texture2D" uid="uid://b58va4qlwrse6" path="res://assets/sprites/LabComputer.png" id="1_8pqrt"]
+[ext_resource type="PackedScene" uid="uid://j41lhe5qpm01" path="res://scenes/interactable.tscn" id="2_7ikar"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjrug"]
+atlas = ExtResource("1_8pqrt")
+region = Rect2(0, 28, 34, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uiul0"]
+atlas = ExtResource("1_8pqrt")
+region = Rect2(0, 56, 34, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ruko6"]
+atlas = ExtResource("1_8pqrt")
+region = Rect2(0, 0, 34, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jb3pp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjrug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uiul0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ruko6")
+}],
+"loop": 1,
+"name": &"off",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ur38h"]
+radius = 36.013885
+
+[sub_resource type="Gradient" id="Gradient_p57ef"]
+offsets = PackedFloat32Array(0, 0.71875)
+colors = PackedColorArray(0.57254905, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7ikar"]
+gradient = SubResource("Gradient_p57ef")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="computer" type="Node2D" unique_id=628376978]
+script = ExtResource("1_7ikar")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1394455179]
+position = Vector2(0, -13)
+sprite_frames = SubResource("SpriteFrames_jb3pp")
+autoplay = "default"
+
+[node name="interactable" parent="." unique_id=565459083 instance=ExtResource("2_7ikar")]
+interactName = "Search"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactable" unique_id=2101879820]
+position = Vector2(0, -11)
+shape = SubResource("CircleShape2D_ur38h")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=814463619]
+position = Vector2(0, -15)
+texture = SubResource("GradientTexture2D_7ikar")

@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://c6k5tag3yx10a"]
+
+[ext_resource type="Script" uid="uid://d7dykmrm1lb6" path="res://scripts/computer_menu.gd" id="1_25mte"]
+[ext_resource type="Texture2D" uid="uid://fwem04g74tkt" path="res://assets/sprites/TextBubble.png" id="2_mr56c"]
+[ext_resource type="FontFile" uid="uid://vfmwxckowx3k" path="res://assets/fonts/ANDYB.ttf" id="3_y1jwv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_428k7"]
+font = ExtResource("3_y1jwv")
+font_size = 32
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="computerUI" type="Control" unique_id=1998791326]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=105127205]
+
+[node name="computerMenu" type="MarginContainer" parent="CanvasLayer" unique_id=838032559]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_25mte")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/computerMenu" unique_id=1999030946]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/computerMenu/VBoxContainer" unique_id=691820960]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/computerMenu/VBoxContainer/MarginContainer" unique_id=1688236425]
+custom_minimum_size = Vector2(600, 500)
+layout_mode = 2
+texture = ExtResource("2_mr56c")
+patch_margin_left = 34
+patch_margin_top = 34
+patch_margin_right = 34
+patch_margin_bottom = 34
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/computerMenu/VBoxContainer/MarginContainer/NinePatchRect" unique_id=439175280]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 20)
+
+[node name="Label" type="Label" parent="CanvasLayer/computerMenu/VBoxContainer/MarginContainer/NinePatchRect/MarginContainer2" unique_id=1214472034]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Dr. Kari
+
+>Head of Artifical Intelligence
+>Has a son called Adam
+>(Something relating to his morality)
+>etc.
+>etc.
+>etc.
+>etc."
+label_settings = SubResource("LabelSettings_428k7")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/computerMenu/VBoxContainer/MarginContainer/NinePatchRect" unique_id=1850879894]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -500.0
+offset_right = 300.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="CanvasLayer/computerMenu/VBoxContainer/MarginContainer/NinePatchRect/MarginContainer" unique_id=139445977]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_vertical = 8
+text = "Close"
+
+[connection signal="pressed" from="CanvasLayer/computerMenu/VBoxContainer/MarginContainer/NinePatchRect/MarginContainer/Button" to="CanvasLayer/computerMenu" method="_on_button_pressed"]

@@ -4,8 +4,6 @@ const ACC_RATE = 10.0
 const DEACC_RATE = 0.9
 const MAX_SPEED = 100.0
 
-@export var active = false
-
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var interacting_component: Node2D = $InteractingComponent
@@ -17,7 +15,7 @@ var floatTimer = 0.0
 func _ready() -> void:
 	add_to_group("player")
 	
-	camera_2d.enabled = active
+	camera_2d.enabled = true
 
 func _input(event: InputEvent) -> void:
 	pass
